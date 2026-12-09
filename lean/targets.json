@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181350-F093-CollinsScirihaMainSpectrumDoubleCover",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be finite simple undirected graphs, and suppose their canonical double covers are isomorphic. Must $G$ and $H$ have the same set of main adjacency eigenvalues? Equivalently, for every $\\lambda\\in\\mathbb{R}$, is $\\lambda$ main for $G$ if and only if it is main for $H$?",
+          "title": "Collins–Sciriha Question 5.8 on canonical double covers and the main spectrum",
+          "value": "The question asks whether the isomorphism type of the bipartite double cover determines the adjacency eigenvalues detected by the all-ones vector of the base graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是有限无向简单图，且它们的典范二重覆盖同构。$G$ 和 $H$ 是否必有相同的主邻接特征值集合？等价地，是否对每个 $\\lambda\\in\\mathbb{R}$，$\\lambda$ 为 $G$ 的主特征值当且仅当它为 $H$ 的主特征值？",
+          "title": "Collins–Sciriha 关于典范二重覆盖与主谱的问题 5.8",
+          "value": "本题问典范二重覆盖的同构类型是否决定底图中能由全 1 向量检测到的邻接特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luke Collins",
+          "Irene Sciriha"
+        ],
+        "locator": "§5, “Establishing the Hierarchy”, Question 5.8, p. 15 (PDF page 15), immediately before §5.1. The dotted implication appears in Figure 5, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Luke Collins and Irene Sciriha posed Question 5.8. An affirmative answer follows from their own §3 results. Theorem 3.3 identifies arbitrarily long walk matrices after relabelling. The annihilating identity on p. 6 and independence in Theorem 3.5 identify the main characteristic polynomial as the unique monic polynomial of least degree giving a relation among those walk columns. The shared columns therefore determine the same polynomial and the same roots. The fixed TrureTuring declaration gives a complete Lean proof using the two-layer cover.",
+        "revision": "78bda88466a17ddb0ad4b60ae4720969631cd790",
+        "sha256": "82f05e96140687b6dff40f8c3b3445d190559e103b76aefa4cf280a7a891ca99"
+      },
+      "state": "preparing",
+      "target_digest": "a6e361c3d4fedb0df5dab6e518c56cbcf66d550f36810e00d458a2751cfbfce3"
+    }
+  }
 }
