@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $H$ be finite simple undirected graphs",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ {V W : Type*} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its canonical double cover is $\\operatorname{CDC}(G)=G\\times K_2$, with vertices $(v,i)\\in V(G)\\times\\{0,1\\}$ and edges joining $(u,i)$ to $(v,1-i)$ precisely when $u$ and $v$ are adjacent in $G$.",
+      "id": "canonical-double-cover",
+      "lean_fragment": "G.bipartiteDoubleCover",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hypothesis is an arbitrary graph isomorphism $\\operatorname{CDC}(G)\\cong\\operatorname{CDC}(H)$.",
+      "id": "unrestricted-cover-isomorphism",
+      "lean_fragment": "e : G.bipartiteDoubleCover ≃g H.bipartiteDoubleCover",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $A_G$ for the $0$–$1$ adjacency matrix, a real number $\\lambda$ is main for $G$ if there is a real vector $x$ indexed by $V(G)$ such that\n$$\nA_Gx=\\lambda x,\\qquad \\sum_{v\\in V(G)}x_v\\ne 0.\n$$",
+      "id": "real-adjacency-eigenvector",
+      "lean_fragment": "∃ x : V → ℝ, (∀ v, (G.adjMatrix ℝ *ᵥ x) v = lam * x v) ∧ (∑ v, x v) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nonzero coordinate sum is the nonzero inner product with the all-ones vector.",
+      "id": "nonzero-coordinate-sum",
+      "lean_fragment": "(∑ v, x v) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ and $H$ have the same set of main adjacency eigenvalues? Equivalently, for every $\\lambda\\in\\mathbb{R}$, is $\\lambda$ main for $G$ if and only if it is main for $H$?",
+      "id": "same-main-eigenvalue-set",
+      "lean_fragment": "(CollinsScirihaIsMain G lam → CollinsScirihaIsMain H lam) ∧\n        (CollinsScirihaIsMain H lam → CollinsScirihaIsMain G lam)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-78bda88466a17ddb0ad4b60ae4720969631cd790",
+  "reading": {
+    "en": {
+      "contribution": "The target states equality of the main spectra by two implications at each real parameter for any given cover isomorphism. A real adjacency eigenvector with nonzero coordinate sum witnesses membership.",
+      "credit": "Luke Collins and Irene Sciriha posed Question 5.8 in arXiv:1906.05790v1. The affirmative implication follows from the walk-column results in §3, which cites Sciriha and Cardoso [4] for the independence theorem. TrureTuring supplies a separate formal proof by lifting and summing the two layers.",
+      "motivation": "The main spectrum records which real adjacency eigenspaces are detected by the all-ones vector. The question asks whether the isomorphism type of the canonical double cover determines that set.",
+      "statement": "Let $G$ and $H$ be finite simple undirected graphs, and suppose their canonical double covers are isomorphic. Must $G$ and $H$ have the same set of main adjacency eigenvalues? Equivalently, for every $\\lambda\\in\\mathbb{R}$, is $\\lambda$ main for $G$ if and only if it is main for $H$?",
+      "title": "Collins–Sciriha Question 5.8 on canonical double covers and the main spectrum"
+    },
+    "zh": {
+      "contribution": "形式化命题对任意覆盖图同构及每个实数参数陈述两个方向的主特征值蕴含。成员资格由坐标总和非零的实邻接特征向量见证。",
+      "credit": "Luke Collins 与 Irene Sciriha 在 arXiv:1906.05790v1 第 15 页提出问题 5.8。肯定结论可由同版第 3 节的游走列结果推出，其中线性无关定理归引 Sciriha 与 Cardoso [4]。TrureTuring 另以覆盖图的两层提升与求和给出形式化证明。",
+      "motivation": "主谱记录哪些实邻接特征空间能由全一向量检测到。问题询问典范二重覆盖的同构类型是否决定底图的这一集合。",
+      "statement": "设 $G$ 和 $H$ 是有限无向简单图，且它们的典范二重覆盖同构。$G$ 和 $H$ 是否必有相同的主邻接特征值集合？等价地，是否对每个 $\\lambda\\in\\mathbb{R}$，$\\lambda$ 为 $G$ 的主特征值当且仅当它为 $H$ 的主特征值？",
+      "title": "Collins–Sciriha 关于典范二重覆盖与主谱的问题 5.8"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181350-F093-CollinsScirihaMainSpectrumDoubleCover",
+  "review_scope": {
+    "boundary_cases": "Disconnected graphs and isolated vertices are permitted, and the real parameter can be zero. The empty coordinate sum is zero, so empty isomorphic covers give equal empty main spectra.",
+    "correspondence": {
+      "conclusion": "For every real λ, the target gives both directions of main membership between G and H, which gives set equality with multiplicity ignored.",
+      "correspondence": "The mainness predicates translate the eigenvector equation and all-ones inner product on pp. 1–2. The isomorphism binder uses the cover construction on p. 3.",
+      "definitions": "The direct product with K₂ is the two-layer Mathlib bipartite double cover. Mainness uses a real eigenvector of zero-one adjacency with nonzero sum of vertex coordinates.",
+      "hypotheses": "The two graphs are arbitrary finite simple undirected graphs with independent vertex types. The hypothesis is any graph isomorphism of their covers.",
+      "reviewer": "site-review-vgrA45-XzvJaj-JDeQSl9SpIgUTJ1cTCrN-xfW6w9Os",
+      "scope": "The proposition is the implication from isomorphic covers to equality of the main eigenvalue sets in Question 5.8.",
+      "source_statement": "Question 5.8 on p. 15 asks whether graphs with isomorphic canonical double coverings have the same main eigenvalues. Figure 5 on p. 11 depicts the same direction."
+    },
+    "dependencies": "The target imports Mathlib to express the graph and matrix objects. The written implication uses Theorem 3.3, the p. 6 identity and Theorem 3.5. The proof wrapper uses the fixed TrureTuring declaration.",
+    "domains": "The target ranges over two independent finite vertex types, simple graphs on each, any isomorphism of their covers, and all real parameters and witness coordinates.",
+    "nonvacuity": "The paper’s CDC(C₆) ≃ CDC(K₃ ⊔ K₃) example and a one-vertex graph with itself exhibit cover isomorphisms with nonempty main spectra.",
+    "preparer": "site-publication-78bda88466a17ddb0ad4b60ae4720969631cd790",
+    "reviewer": "site-review-vgrA45-XzvJaj-JDeQSl9SpIgUTJ1cTCrN-xfW6w9Os",
+    "source_sha256": "82f05e96140687b6dff40f8c3b3445d190559e103b76aefa4cf280a7a891ca99",
+    "target_digest": "a6e361c3d4fedb0df5dab6e518c56cbcf66d550f36810e00d458a2751cfbfce3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luke Collins",
+      "Irene Sciriha"
+    ],
+    "locator": "§5, “Establishing the Hierarchy”, Question 5.8, p. 15 (PDF page 15), immediately before §5.1. The dotted implication appears in Figure 5, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Luke Collins and Irene Sciriha posed Question 5.8. An affirmative answer follows from their own §3 results. Theorem 3.3 identifies arbitrarily long walk matrices after relabelling. The annihilating identity on p. 6 and independence in Theorem 3.5 identify the main characteristic polynomial as the unique monic polynomial of least degree giving a relation among those walk columns. The shared columns therefore determine the same polynomial and the same roots. The fixed TrureTuring declaration gives a complete Lean proof using the two-layer cover.",
+    "revision": "78bda88466a17ddb0ad4b60ae4720969631cd790",
+    "sha256": "82f05e96140687b6dff40f8c3b3445d190559e103b76aefa4cf280a7a891ca99"
+  },
+  "source_digest": "82f05e96140687b6dff40f8c3b3445d190559e103b76aefa4cf280a7a891ca99",
+  "sources": {
+    "README.md": {
+      "sha256": "82f05e96140687b6dff40f8c3b3445d190559e103b76aefa4cf280a7a891ca99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\n/-- A main adjacency eigenvalue has a real eigenvector with nonzero coordinate sum. -/\ndef CollinsScirihaIsMain {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (lam : ℝ) : Prop :=\n  ∃ x : V → ℝ, (∀ v, (G.adjMatrix ℝ *ᵥ x) v = lam * x v) ∧ (∑ v, x v) ≠ 0\n\nopen Classical in\n/-- Collins and Sciriha, arXiv:1906.05790v1, Question 5.8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V W : Type*} [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W)\n    (e : G.bipartiteDoubleCover ≃g H.bipartiteDoubleCover) (lam : ℝ),\n      (CollinsScirihaIsMain G lam → CollinsScirihaIsMain H lam) ∧\n        (CollinsScirihaIsMain H lam → CollinsScirihaIsMain G lam)\n",
+    "state": "preparing",
+    "target_digest": "a6e361c3d4fedb0df5dab6e518c56cbcf66d550f36810e00d458a2751cfbfce3"
+  },
+  "target_id": "proposition"
+}

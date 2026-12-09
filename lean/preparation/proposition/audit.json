@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs, isolated vertices and singleton vertex sets are in scope. The formalization also includes the harmless empty graph.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The finite simple graph domain applies uniformly to the set comparison for every pair under the stated cover condition.",
+      "definitions": "Fintype expresses finiteness. SimpleGraph gives symmetric irreflexive adjacency as a proposition, with a single edge relation and no loops.",
+      "dependencies": "Mathlib SimpleGraph and Fintype express the domain using graph adjacency and finite indexing.",
+      "hypotheses": "The domain agrees with the paper’s finite labelled graphs, with independent vertex types accounting for arbitrary vertex labels.",
+      "nonvacuity": "A one-vertex graph with its identical copy has isomorphic covers and a main eigenvalue at zero, supplying an instance with nonempty spectrum.",
+      "quantifiers": "The statement ranges over every pair of finite vertex types and every simple graph on each respective type.",
+      "scope_and_credit": "The graph domain is from Collins and Sciriha pp. 1–2. The formal target uses label-independent finite vertex types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated base vertex gives two isolated cover vertices, and the cover of an empty base is empty.",
+      "clause": "canonical-double-cover",
+      "conclusion": "The construction supplies the graphs in the isomorphism hypothesis. Their adjacency has zero diagonal blocks and the base adjacency in the off-diagonal blocks.",
+      "definitions": "Mathlib bipartiteDoubleCover uses the disjoint sum of two copies of the base type, equivalent to the product with two labels. Across-layer adjacency is exactly base adjacency.",
+      "dependencies": "Mathlib supplies bipartiteDoubleCover. The fixed upstream source lines 34–37 identify its off-diagonal adjacency blocks.",
+      "hypotheses": "The cover is defined for arbitrary simple graphs, including disconnected bases and bases containing odd cycles.",
+      "nonvacuity": "A base consisting of one edge gives a cover of two disjoint edges, as the cross-layer rule prescribes.",
+      "quantifiers": "The cover construction applies to both graphs, doubling every vertex and defining adjacency for every pair of cover vertices.",
+      "scope_and_credit": "The layers, cross-layer adjacency and direct product description are from Collins–Sciriha §2 p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isomorphism can swap layers separately by component. If one cover is empty then the other cover is also empty.",
+      "clause": "unrestricted-cover-isomorphism",
+      "conclusion": "Any cover isomorphism gives mutual implications for base mainness at each fixed real parameter.",
+      "definitions": "A graph isomorphism is a vertex bijection preserving adjacency in both directions, exactly as required for the two covers.",
+      "dependencies": "The frozen target and upstream theorem use the same Mathlib graph equivalence on the same two covers.",
+      "hypotheses": "The graph isomorphism may permute layer labels or mix fibers. The vertex types of the base graphs can be independent.",
+      "nonvacuity": "The paper’s CDC(C₆) and CDC(K₃ ⊔ K₃) example on pp. 4 and 9 exhibits isomorphic covers of two nonisomorphic bases.",
+      "quantifiers": "The binder accepts every isomorphism between the given covers. This expresses the existence hypothesis because the conclusion depends only on the base graphs and the eigenvalue.",
+      "scope_and_credit": "Question 5.8 gives the implication from isomorphic covers. Counterexample 5.1 p. 12 treats the converse separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation applies at every real scalar including zero. The nonzero sum excludes the zero vector, which satisfies the equation by itself.",
+      "clause": "real-adjacency-eigenvector",
+      "conclusion": "The eigenvector definition supplies mainness at the same spectral parameter for each of the two graphs.",
+      "definitions": "Matrix entries are zero or one according to adjacency. Pointwise matrix-vector multiplication expresses the equation A_G x = λ x.",
+      "dependencies": "Mathlib supplies real adjacency matrices and their matrix-vector products. The predicate equation also appears in the fixed upstream IsMain.",
+      "hypotheses": "The matrix equation uses the finite vertex index and real field. The same witness must also meet the nonzero coordinate-sum condition.",
+      "nonvacuity": "The constant-one vector on a one-vertex edgeless graph satisfies the equation at λ = 0 and has nonzero sum.",
+      "quantifiers": "For each graph and real parameter, the predicate asks for one real vector and tests the matrix equation at every vertex.",
+      "scope_and_credit": "Collins and Sciriha define the real-symmetric adjacency eigenspace and mainness on p. 2, with the adjacency convention on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty index sum is zero, so the main spectrum of an empty graph is empty. Nonzero vectors may also have vanishing sum by cancellation.",
+      "clause": "nonzero-coordinate-sum",
+      "conclusion": "This conjunct singles out eigenvalues with an eigenvector that is nonorthogonal to the all-ones vector.",
+      "definitions": "The real inner product with the all-ones vector is the sum of all coordinates, because each coordinate of the second vector is one.",
+      "dependencies": "Fintype supports a finite sum of real values. Unfolding the frozen and upstream predicates reveals identical sum conditions.",
+      "hypotheses": "The witness sum is nonzero, with arbitrary real coordinates and without a choice of normalized eigenbasis.",
+      "nonvacuity": "The vector with sole coordinate one on the one-vertex graph has sum one and satisfies the inequality.",
+      "quantifiers": "The sum ranges over all vertices and is applied to the same existential vector that satisfies the adjacency eigenvector equation.",
+      "scope_and_credit": "The test translates the paper’s nonorthogonality criterion on p. 2. The question compares membership detected by that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a parameter main for neither graph both implications hold. The set comparison ignores eigenvalue multiplicity.",
+      "clause": "same-main-eigenvalue-set",
+      "conclusion": "The two arrows give an iff at every λ, so their universal quantification states equality of the sets of main eigenvalues.",
+      "definitions": "Set equality is expressed by mutual membership for every real parameter. Both memberships use the existential mainness predicate.",
+      "dependencies": "The written inference uses Theorem 3.3, the p. 6 annihilating identity and Theorem 3.5. The fixed TrureTuring result supplies both arrows directly.",
+      "hypotheses": "The shared cover isomorphism applies to both implications. Each arrow begins with a mainness witness on its own source side.",
+      "nonvacuity": "The C₆ and K₃ ⊔ K₃ cover-isomorphic pair exhibits graphs with a nonempty main spectrum, including the common main eigenvalue two.",
+      "quantifiers": "For every graph pair and every supplied cover isomorphism, the explicit lam binder ranges over all real λ.",
+      "scope_and_credit": "Question 5.8 p. 15 asks for this set equality. The paper’s results imply it, and the fixed Lean declaration gives a separate formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e483105f69f0be992609b738b883a27455d9dc3569b743197b3fa6a4dc481cf",
+  "repository": "lean4human/L4H-20261209-181350-F093-CollinsScirihaMainSpectrumDoubleCover",
+  "reviewer_operation": "site-review-vgrA45-XzvJaj-JDeQSl9SpIgUTJ1cTCrN-xfW6w9Os",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover both finite simple graphs, the two-layer direct-product cover and an arbitrary cover isomorphism. For every real scalar the coordinatewise eigenvector equation and the nonzero coordinate sum jointly define membership, and the two implications give equality of the main eigenvalue sets as requested in Question 5.8. The formulation includes the empty vertex case, where isomorphic covers force both bases to be empty and neither graph has a main eigenvalue.",
+  "source_digest": "82f05e96140687b6dff40f8c3b3445d190559e103b76aefa4cf280a7a891ca99",
+  "target_id": "proposition"
+}
